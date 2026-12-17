@@ -1,0 +1,68 @@
+name: Publish homepage and courses
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.source.outputs.revision }}
+    steps:
+      - id: source
+        shell: bash
+        run: |
+          revision=$(git ls-remote --exit-code https://github.com/DooongLi/CourseMuseum.git refs/heads/main | cut -f1)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            live=$(curl -fsSL --max-time 20 https://dooongli.github.io/courses/revision.txt || true)
+            if [[ "$live" == "$GITHUB_SHA $revision" ]]; then
+              echo "Already published"
+              exit 0
+            fi
+          fi
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    if: needs.check.outputs.revision != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: DooongLi/CourseMuseum
+          ref: ${{ needs.check.outputs.revision }}
+          path: museum
+          persist-credentials: false
+      - run: |
+          python3 scripts/build_site.py museum _site
+          echo "$GITHUB_SHA $(git -C museum rev-parse HEAD)" > _site/courses/revision.txt
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
