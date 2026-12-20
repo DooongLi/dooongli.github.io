@@ -27,29 +27,31 @@ class Title(HTMLParser):
             self.title += data
 
 
-def render(dest, name, entries):
-    template = (ROOT / name).read_text()
-    before, rest = template.split('<!-- courses:start -->')
-    _, after = rest.split('<!-- courses:end -->')
-    (dest / name).write_text(before + '\n'.join(entries) + after)
-
-
 def lesson_links(course, url):
     """Read the JSON emitted by the course reader without running its JavaScript."""
     data = course / 'course.js'
     if not data.is_file():
         return ''
-    lines = data.read_text().split('\n')
-    if not lines[0].startswith('const meta={') or not any(line.startswith('const decks=[') for line in lines):
-        return ''
-    for line in lines:
-        if line.startswith('const lessons=['):
+    for line in data.read_text().split('\n'):
+        if not line.startswith('const lessons=['):
+            continue
+        try:
             lessons = json.loads(line.partition('=')[2].rstrip(';'))
-            items = ''.join(
-                f'<li><a href="{url}#{i}">{escape(unescape(lesson["title"]))}</a></li>'
-                for i, lesson in enumerate(lessons, 1)
-            )
-            return f'<ol>{items}</ol>'
+        except json.JSONDecodeError:
+            continue  # Other readers may use JavaScript instead of JSON.
+        if not lessons or not all(isinstance(x, dict) and isinstance(x.get('title'), str)
+                                  for x in lessons):
+            continue
+        items = ''.join(
+            f'<li><a href="{url}#{i}">{escape(unescape(lesson["title"]))}</a></li>'
+            for i, lesson in enumerate(lessons, 1)
+        )
+        links = f'<ol>{items}</ol>'
+        if course.name == 'CME296-Diffusion':
+            links = (f'<p>Stanford · 2026 年春季学期 · {len(lessons)} 讲<br>'
+                     '每讲包含中文笔记和原版课件，可按关键词搜索，也可查阅公式推导。</p>'
+                     f'{links}<a href="{url}#{len(lessons) + 1}">附录 · 数学基础与公式推导</a>')
+        return links
     return ''
 
 
@@ -78,20 +80,16 @@ def build(source, dest):
         parser.feed((output / 'index.html').read_text())
         title = escape(' '.join(parser.title.split()) or course.name)
         url = quote(course.name) + '/'
-        if course.name == 'CME296-Diffusion':
-            template = (ROOT / 'courses/index.html').read_text()
-            details = template.split('<!-- courses:start -->')[1].split('<!-- courses:end -->')[0]
-            catalog.append(details.replace('CME 296 · 扩散模型与大型视觉模型', title))
-        else:
-            links = lesson_links(output, url)
-            catalog.append(f'<section><h2><a href="{url}">{title}</a></h2>{links}</section>')
+        links = lesson_links(output, url)
+        catalog.append(f'<section><h2><a href="{url}">{title}</a></h2>{links}</section>')
         app = output / 'app.js'
         if app.exists():
             js = app.read_text()
             marker = """$('aside').innerHTML='"""
             if marker in js and '← 课程目录' not in js:
                 app.write_text(js.replace(marker, marker + '<a href="../">← 课程目录</a>', 1))
-    render(dest, 'courses/index.html', catalog)
+    template = (ROOT / 'scripts/catalog.html').read_text()
+    (dest / 'courses/index.html').write_text(template.replace('<!-- courses -->', '\n'.join(catalog)))
 
 
 if __name__ == '__main__':
