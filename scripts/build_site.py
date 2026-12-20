@@ -55,6 +55,24 @@ def lesson_links(course, url):
     return ''
 
 
+def build_homepage(dest):
+    # Ship the small homepage as one response so returning visitors cannot
+    # combine new markup with a separately cached stylesheet or script.
+    html = (ROOT / 'index.html').read_text()
+    css = (ROOT / 'stylesheet.css').read_text()
+    js = (ROOT / 'home.js').read_text()
+    style_link = '<link rel="stylesheet" href="stylesheet.css">'
+    script_link = '<script src="home.js" defer></script>'
+    for marker in (style_link, script_link, '</body>'):
+        if html.count(marker) != 1:
+            raise ValueError(f'Expected one {marker} in index.html')
+    if '</script' in js.lower() or '</style' in css.lower():
+        raise ValueError('Cannot inline an asset containing its closing tag')
+    html = html.replace(style_link, f'<style>\n{css}</style>')
+    html = html.replace(script_link, '').replace('</body>', f'<script>\n{js}</script>\n</body>')
+    (dest / 'index.html').write_text(html)
+
+
 def build(source, dest):
     courses = sorted(p for p in source.iterdir()
                      if not p.name.startswith(('.', '_')) and (p / 'index.html').is_file())
@@ -62,8 +80,9 @@ def build(source, dest):
         raise ValueError('No courses found in CourseMuseum')
     dest.mkdir()
     copytree(ROOT / 'images', dest / 'images', ignore=ignore_patterns('.DS_Store'))
+    build_homepage(dest)
+    # The catalog and previously cached HTML still reference these paths.
     copy2(ROOT / 'stylesheet.css', dest)
-    copy2(ROOT / 'index.html', dest)
     copy2(ROOT / 'home.js', dest)
     catalog = []
     for course in courses:

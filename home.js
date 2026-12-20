@@ -74,7 +74,10 @@ function tube() {
 const points = tube();
 let rx = 0, ry = 0;
 function render() {
+  // Never resize an intrinsically sized canvas in its own resize observer.
+  if (!ctx || getComputedStyle(canvas).position !== 'absolute') return;
   const width = canvas.clientWidth, height = canvas.clientHeight;
+  if (!width || !height) return;
   const scale = Math.min(width/7.8, height/7.15);
   const dpr = Math.min(2.5, window.devicePixelRatio || 1);
   canvas.width = width*dpr;
