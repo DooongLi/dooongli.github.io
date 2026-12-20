@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dong Li — AI Researcher</title>
-  <meta name="description" content="Dong Li, researcher at MiniMax. Research and publications on large language models, efficient transformers and multimodal learning.">
+  <title data-zh="Dong Li · 人工智能研究员">Dong Li — AI Researcher</title>
+  <meta data-zh="Dong Li，MiniMax 研究员。研究方向包括大语言模型、线性注意力和多模态生成。" name="description" content="Dong Li, researcher at MiniMax. Research and publications on large language models, efficient transformers and multimodal learning.">
   <link rel="icon" href="images/dong.webp">
   <link rel="preload" href="images/optical-wave.webp" as="image">
   <link rel="stylesheet" href="stylesheet.css">
@@ -19,12 +19,19 @@
 </svg>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#about"><img src="images/dong.webp" width="32" height="32" alt="">Dong Li</a>
-    <nav aria-label="Main">
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <button type="button" id="theme" aria-label="Dark mode" hidden><svg aria-hidden="true"><use href="#moon"/></svg></button>
-      <a class="contact" href="mailto:liddalidd@gmail.com">Email</a>
+    <div class="identity">
+      <a class="brand" href="#about"><img src="images/dong.webp" width="32" height="32" alt="">Dong Li</a>
+      <p class="updated"><span data-zh="最近更新">Updated</span> <time datetime="2026-12-20" data-zh="2026 年 12 月 20 日">Dec 20, 2026</time></p>
+    </div>
+    <nav aria-label="Main" data-label="主导航">
+      <a href="#research" data-zh="研究方向">Research</a>
+      <a href="#publications" data-zh="论文">Publications</a>
+      <div class="languages" role="group" aria-label="Language" data-label="语言" hidden>
+        <button type="button" lang="zh-CN" data-lang="zh">中文</button>
+        <button type="button" lang="en" data-lang="en">EN</button>
+      </div>
+      <button type="button" id="theme" aria-label="Dark mode" data-label="深色模式" hidden><svg aria-hidden="true"><use href="#moon"/></svg></button>
+      <a class="contact" href="mailto:liddalidd@gmail.com" data-zh="邮件">Email</a>
     </nav>
   </div>
 </header>
@@ -33,246 +40,240 @@
     <img class="wave" src="images/optical-wave.webp" width="2172" height="724" alt="" fetchpriority="high">
     <div class="intro">
       <h1 id="name">Dong Li</h1>
-      <p>AI Researcher at <a href="https://www.minimax.io/">MiniMax</a></p>
+      <p><span data-zh="">AI Researcher at </span><a href="https://www.minimax.io/">MiniMax</a><span data-zh=" 人工智能研究员"></span></p>
       <div class="profiles">
-        <a href="https://scholar.google.com/citations?user=bxmsqZIAAAAJ&amp;hl=en">Google Scholar<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=bxmsqZIAAAAJ&amp;hl=en"><span data-zh="谷歌学术">Google Scholar</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://github.com/DooongLi">GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
   <section class="wrap" id="research" aria-labelledby="selected">
     <div class="section-head">
-      <h2 id="selected">Selected research.</h2>
-      <a class="all-link" href="#publications">All publications <span aria-hidden="true">›</span></a>
+      <h2 id="selected" data-zh="研究方向">Selected research.</h2>
+      <a class="all-link" href="#publications"><span data-zh="全部论文">All publications</span> <span aria-hidden="true">›</span></a>
     </div>
     <div class="directions">
       <section class="direction">
-        <h3>Language models</h3>
-        <p>I study how to balance model size and training data for a given compute budget.</p>
+        <h3 data-zh="大语言模型">Large language models</h3>
+        <p data-zh="从书生·浦语到 MiniMax 系列，探索多语言理解、长上下文和推理能力。">From InternLM to MiniMax, I work on multilingual models, long contexts and reasoning.</p>
         <img src="images/models.webp" width="840" height="473" alt="">
-        <a href="https://aclanthology.org/2024.emnlp-main.916/" class="pick" aria-label="Scaling Laws for Linear Complexity Language Models, EMNLP 2024, Equal contribution">
-          <small>EMNLP 2024 · Equal contribution</small>
-          <span>Scaling Laws for Linear Complexity Language Models</span>
+        <a href="https://github.com/InternLM/InternLM-techreport" class="pick">
+          <small data-zh="2023 · 团队技术报告">2023 · Team report</small>
+          <span data-zh="InternLM 书生·浦语">InternLM</span>
           <svg aria-hidden="true"><use href="#arrow"/></svg>
         </a>
-        <a href="https://arxiv.org/abs/2605.26494" class="pick" aria-label="The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence, MiniMax 2026, Team paper">
-          <small>MiniMax 2026 · Team paper</small>
-          <span>The MiniMax-M2 Series</span>
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
+        <div class="pick">
+          <small data-zh="2025–2026 · 团队技术报告">2025–2026 · Team reports</small>
+          <span data-zh="MiniMax 系列">MiniMax series</span>
+          <div class="versions"><a href="https://arxiv.org/abs/2501.08313">MiniMax-01</a><a href="https://arxiv.org/abs/2506.13585">M1</a><a href="https://arxiv.org/abs/2605.26494">M2</a></div>
+        </div>
       </section>
       <section class="direction">
-        <h3>Efficient architectures</h3>
-        <p>I explore alternatives to full attention for processing long sequences.</p>
+        <h3>Lightning Attention</h3>
+        <p data-zh="研究线性注意力如何减少显存读写，让模型更高效地处理长序列。">I study how linear attention can reduce memory traffic when training on long sequences.</p>
         <img src="images/layers.webp" width="840" height="473" alt="">
-        <a href="https://arxiv.org/abs/2307.14995" class="pick" aria-label="TransNormerLLM: A Faster and Better Large Language Model with Improved TransNormer, arXiv 2023, Equal contribution">
-          <small>arXiv 2023 · Equal contribution</small>
-          <span>TransNormerLLM</span>
+        <a href="https://proceedings.mlr.press/v235/qin24c.html" class="pick">
+          <small data-zh="ICML 2024 · 合著">ICML 2024 · Co-author</small>
+          <span>Lightning Attention</span>
           <svg aria-hidden="true"><use href="#arrow"/></svg>
         </a>
-        <a href="https://arxiv.org/abs/2207.13955" class="pick" aria-label="Neural Architecture Search on Efficient Transformers and Beyond, arXiv 2022, Equal contribution">
-          <small>arXiv 2022 · Equal contribution</small>
-          <span>Neural Architecture Search on Efficient Transformers and Beyond</span>
+        <a href="https://arxiv.org/abs/2401.04658" class="pick">
+          <small data-zh="arXiv 2024 · 合著">arXiv 2024 · Co-author</small>
+          <span>Lightning Attention-2</span>
           <svg aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </section>
       <section class="direction">
-        <h3>Multimodal learning</h3>
-        <p>I work on models that describe what happens in a video and how it sounds.</p>
+        <h3 data-zh="多模态学习">Multimodal learning</h3>
+        <p data-zh="连接文字、声音与画面，研究视频理解、视听生成和图像编辑。">I work on video understanding, audiovisual generation and image editing.</p>
         <img src="images/sound.webp" width="840" height="473" alt="">
-        <a href="https://arxiv.org/abs/2303.15616" class="pick" aria-label="Fine-grained Audible Video Description, CVPR 2023, Equal contribution">
-          <small>CVPR 2023 · Equal contribution</small>
-          <span>Fine-grained Audible Video Description</span>
+        <a href="https://www.minimax.io/blog/minimax-h3" class="pick">
+          <small data-zh="2026 · 多模态生成">2026 · Multimodal generation</small>
+          <span>MiniMax H3</span>
           <svg aria-hidden="true"><use href="#arrow"/></svg>
         </a>
-        <a href="https://aclanthology.org/2023.clasp-1.19/" class="pick" aria-label="MAP: Low-data Regime Multimodal Learning with Adapter-based Pre-training and Prompting, CLASP 2023, Second author">
-          <small>CLASP 2023 · Second author</small>
-          <span>MAP: Low-data Regime Multimodal Learning</span>
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
+        <div class="pick">
+          <a href="https://www.minimax.io/blog/minimax-h3-image" class="model-link">
+            <small data-zh="2026 · 图像生成与编辑">2026 · Image generation and editing</small>
+            <span>MiniMax H3-Image</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <div class="versions"><small data-zh="论文">Papers</small><a href="https://arxiv.org/abs/2303.15616">FAVD</a><a href="https://aclanthology.org/2023.clasp-1.19/">MAP</a></div>
+        </div>
       </section>
     </div>
   </section>
   <details class="wrap" id="publications">
-    <summary>All publications<span class="total">21</span></summary>
+    <summary><span data-zh="全部论文">All publications</span><span class="total">20</span></summary>
     <div class="filters" hidden>
-      <input type="search" placeholder="Search titles or authors" aria-label="Search titles or authors">
-      <select id="topic" aria-label="Research area">
-        <option value="">All research areas</option>
+      <input type="search" placeholder="Search titles or authors" aria-label="Search titles or authors" data-label="搜索论文标题或作者">
+      <select id="topic" aria-label="Research area" data-label="研究方向">
+        <option value="" data-zh="全部方向">All research areas</option>
       </select>
-      <select id="role" aria-label="Authorship">
-        <option value="">All authorship roles</option>
-        <option value="equal">Equal contribution</option>
-        <option value="second">Second author</option>
-        <option value="third">Third author</option>
-        <option value="other">Other co-authorship</option>
-        <option value="team">Team paper</option>
+      <select id="role" aria-label="Authorship" data-label="作者署名">
+        <option value="" data-zh="全部署名">All authorship roles</option>
+        <option value="equal" data-zh="共同一作">Co-first author</option>
+        <option value="coauthor" data-zh="合著">Co-author</option>
+        <option value="team" data-zh="团队报告">Team report</option>
       </select>
-      <select id="year" aria-label="Publication year">
-        <option value="">All years</option>
+      <select id="year" aria-label="Publication year" data-label="发表年份">
+        <option value="" data-zh="全部年份">All years</option>
       </select>
-      <button type="button" id="reset" hidden>Reset</button>
+      <button type="button" id="reset" data-zh="重置" hidden>Reset</button>
     </div>
-    <p class="hint">Each area lists my equal-contribution papers first, then other papers by author position, followed by team reports.</p>
+    <p class="hint" data-zh="* 表示原文注明的共同贡献。合著论文按署名顺序排列，团队报告单独标注。">* Equal contribution as noted in the paper. Co-authored work is sorted by byline position. Team reports are labeled separately.</p>
     <p id="result" role="status"></p>
     <section class="group" data-topic="language">
-      <h3>Language models</h3>
+      <h3 data-zh="语言模型">Language models</h3>
       <article data-year="2024" data-role="equal">
-        <div class="byline">EMNLP 2024<span>Equal contribution</span></div>
+        <div class="byline">EMNLP 2024<a class="credit" href="https://aclanthology.org/2024.emnlp-main.916.pdf" data-zh="共同一作 *">Co-first author *</a></div>
         <div>
-          <h4><a href="https://aclanthology.org/2024.emnlp-main.916/">Scaling Laws for Linear Complexity Language Models <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Xuyang Shen, <strong>Dong Li</strong>, Ruitao Leng, Zhen Qin, Weigao Sun, Yiran Zhong</p>
+          <h4><a href="https://aclanthology.org/2024.emnlp-main.916/"><span data-zh="线性复杂度语言模型的缩放定律">Scaling Laws for Linear Complexity Language Models</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>Xuyang Shen*, <strong>Dong Li</strong>*, Ruitao Leng*, Zhen Qin, Weigao Sun, Yiran Zhong</p>
         </div>
       </article>
       <article data-year="2026" data-role="team">
-        <div class="byline">MiniMax 2026<span>Team paper</span></div>
+        <div class="byline">MiniMax 2026<span data-zh="团队报告">Team report</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2605.26494">The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Aili Chen, Aonian Li, Baichuan Zhou, …, <strong>Dong Li</strong>, …</p>
+          <h4><a href="https://arxiv.org/abs/2605.26494"><span data-zh="MiniMax-M2 系列：以小规模激活提升真实任务表现">The MiniMax-M2 Series: Mini Activations Unleashing Max Real-World Intelligence</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>MiniMax · <span data-zh="贡献者名单按字母排列，包含">Alphabetical list includes</span> <strong>Dong Li</strong></p><a class="extra" href="https://arxiv.org/pdf/2605.26494#page=35" data-zh="贡献者名单 ↗">Contributors ↗</a>
         </div>
       </article>
       <article data-year="2025" data-role="team">
-        <div class="byline">MiniMax 2025<span>Team paper</span></div>
+        <div class="byline">MiniMax 2025<span data-zh="团队报告">Team report</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2506.13585">MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Aili Chen, Aonian Li, Bangwei Gong, …, <strong>Dong Li</strong>, …</p>
+          <h4><a href="https://arxiv.org/abs/2506.13585"><span data-zh="MiniMax-M1：利用 Lightning Attention 高效扩展推理时计算">MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>MiniMax · <span data-zh="贡献者名单按字母排列，包含">Alphabetical list includes</span> <strong>Dong Li</strong></p><a class="extra" href="https://arxiv.org/pdf/2506.13585#page=22" data-zh="贡献者名单 ↗">Contributors ↗</a>
         </div>
       </article>
       <article data-year="2025" data-role="team">
-        <div class="byline">MiniMax 2025<span>Team paper</span></div>
+        <div class="byline">MiniMax 2025<span data-zh="团队报告">Team report</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2501.08313">MiniMax-01: Scaling Foundation Models with Lightning Attention <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Aonian Li, Bangwei Gong, Bo Yang, …, <strong>Dong Li</strong>, …</p>
+          <h4><a href="https://arxiv.org/abs/2501.08313"><span data-zh="MiniMax-01：利用 Lightning Attention 扩展基础模型">MiniMax-01: Scaling Foundation Models with Lightning Attention</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>MiniMax · <span data-zh="贡献者名单按字母排列，包含">Alphabetical list includes</span> <strong>Dong Li</strong></p><a class="extra" href="https://arxiv.org/pdf/2501.08313#page=49" data-zh="贡献者名单 ↗">Contributors ↗</a>
         </div>
       </article>
       <article data-year="2023" data-role="team">
-        <div class="byline">Technical report 2023<span>Team paper</span></div>
+        <div class="byline">InternLM 2023<span data-zh="团队报告">Team report</span></div>
         <div>
-          <h4><a href="https://github.com/InternLM/InternLM-techreport">InternLM: A Multilingual Language Model with Progressively Enhanced Capabilities <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://github.com/InternLM/InternLM-techreport"><span data-zh="InternLM：能力逐步增强的多语言模型">InternLM: A Multilingual Language Model with Progressively Enhanced Capabilities</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>InternLM Team</p>
         </div>
       </article>
     </section>
     <section class="group" data-topic="efficient">
-      <h3>Efficient architectures</h3>
+      <h3 data-zh="高效架构">Efficient architectures</h3>
       <article data-year="2023" data-role="equal">
-        <div class="byline">arXiv 2023<span>Equal contribution</span></div>
+        <div class="byline">arXiv 2023<a class="credit" href="https://arxiv.org/pdf/2307.14995" data-zh="共同一作 *">Co-first author *</a></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2307.14995">TransNormerLLM: A Faster and Better Large Language Model with Improved TransNormer <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Zhen Qin, <strong>Dong Li</strong>, Weigao Sun, Weixuan Sun, Xuyang Shen, Xiaodong Han, Yunshen Wei, Baohong Lv, Xiao Luo, Yu Qiao, Yiran Zhong</p><a class="extra" href="https://arxiv.org/abs/2307.14995v1">Scaling TransNormer to 175 Billion Parameters (v1) ↗</a>
+          <h4><a href="https://arxiv.org/abs/2307.14995"><span data-zh="TransNormerLLM：基于改进版 TransNormer 的高效大语言模型">TransNormerLLM: A Faster and Better Large Language Model with Improved TransNormer</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>Zhen Qin*, <strong>Dong Li</strong>*, Weigao Sun*, Weixuan Sun*, Xuyang Shen*, Xiaodong Han, Yunshen Wei, Baohong Lv, Xiao Luo, Yu Qiao, Yiran Zhong</p><a class="extra" href="https://arxiv.org/abs/2307.14995v1" data-zh="将 TransNormer 扩展至 1750 亿参数（初版） ↗">Scaling TransNormer to 175 Billion Parameters (v1) ↗</a>
         </div>
       </article>
       <article data-year="2022" data-role="equal">
-        <div class="byline">arXiv 2022<span>Equal contribution</span></div>
+        <div class="byline">arXiv 2022<a class="credit" href="https://arxiv.org/pdf/2207.13955" data-zh="共同一作 *">Co-first author *</a></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2207.13955">Neural Architecture Search on Efficient Transformers and Beyond <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Zexiang Liu, <strong>Dong Li</strong>, Kaiyue Lu, Zhen Qin, Weixuan Sun, Jiacheng Xu, Yiran Zhong</p>
+          <h4><a href="https://arxiv.org/abs/2207.13955"><span data-zh="高效 Transformer 及其他模型的神经架构搜索">Neural Architecture Search on Efficient Transformers and Beyond</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>Zexiang Liu*, <strong>Dong Li</strong>*, Kaiyue Lu*, Zhen Qin, Weixuan Sun, Jiacheng Xu, Yiran Zhong</p>
         </div>
       </article>
-      <article data-year="2024" data-role="third">
-        <div class="byline">ICML 2024<span>Third author</span></div>
+      <article data-year="2024" data-role="coauthor">
+        <div class="byline">ICML 2024<span data-zh="合著 · 第 3 作者">Co-author · 3rd</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2405.17381">Various Lengths, Constant Speed: Efficient Language Modeling with Lightning Attention <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://proceedings.mlr.press/v235/qin24c.html"><span data-zh="不同序列长度下的恒定速度：用 Lightning Attention 高效建模语言">Various Lengths, Constant Speed: Efficient Language Modeling with Lightning Attention</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Zhen Qin, Weigao Sun, <strong>Dong Li</strong>, Xuyang Shen, Weixuan Sun, Yiran Zhong</p>
         </div>
       </article>
-      <article data-year="2024" data-role="third">
-        <div class="byline">arXiv 2024<span>Third author</span></div>
+      <article data-year="2024" data-role="coauthor">
+        <div class="byline">arXiv 2024<span data-zh="合著 · 第 3 作者">Co-author · 3rd</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2401.04658">Lightning Attention-2: A Free Lunch for Handling Unlimited Sequence Lengths in Large Language Models <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://arxiv.org/abs/2401.04658"><span data-zh="Lightning Attention-2：在大语言模型中高效处理超长序列">Lightning Attention-2: A Free Lunch for Handling Unlimited Sequence Lengths in Large Language Models</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Zhen Qin, Weigao Sun, <strong>Dong Li</strong>, Xuyang Shen, Weixuan Sun, Yiran Zhong</p>
         </div>
       </article>
-      <article data-year="2024" data-role="third">
-        <div class="byline">ICML Workshop 2024<span>Third author</span></div>
+      <article data-year="2024" data-role="coauthor">
+        <div class="byline">ICML Workshop 2024<span data-zh="合著 · 第 3 作者">Co-author · 3rd</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2405.17383">Unlocking the Secrets of Linear Complexity Sequence Model from A Unified Perspective <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://arxiv.org/abs/2405.17383"><span data-zh="从统一视角理解线性复杂度序列模型">Unlocking the Secrets of Linear Complexity Sequence Model from A Unified Perspective</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Zhen Qin, Xuyang Shen, <strong>Dong Li</strong>, Weigao Sun, Stan Birchfield, Richard Hartley, Yiran Zhong</p>
         </div>
       </article>
-      <article data-year="2024" data-role="other">
-        <div class="byline">arXiv 2024<span>Fourth author</span></div>
+      <article data-year="2024" data-role="coauthor">
+        <div class="byline">arXiv 2024<span data-zh="合著 · 第 4 作者">Co-author · 4th</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2405.21022">You Only Scan Once: Efficient Multi-dimension Sequential Modeling with LightNet <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://arxiv.org/abs/2405.21022"><span data-zh="LightNet：单次扫描实现高效多维序列建模">You Only Scan Once: Efficient Multi-dimension Sequential Modeling with LightNet</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Zhen Qin, Yuxin Mao, Xuyang Shen, <strong>Dong Li</strong>, Jing Zhang, Yuchao Dai, Yiran Zhong</p>
         </div>
       </article>
-      <article data-year="2024" data-role="other">
-        <div class="byline">CoLM 2024<span>Fifth author</span></div>
+      <article data-year="2024" data-role="coauthor">
+        <div class="byline">CoLM 2024<span data-zh="合著 · 第 5 作者">Co-author · 5th</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2404.07904">HGRN2: Gated Linear RNNs with State Expansion <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://arxiv.org/abs/2404.07904"><span data-zh="HGRN2：引入状态扩展的门控线性循环神经网络">HGRN2: Gated Linear RNNs with State Expansion</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Zhen Qin, Songlin Yang, Weixuan Sun, Xuyang Shen, <strong>Dong Li</strong>, Weigao Sun, Yiran Zhong</p>
         </div>
       </article>
-      <article data-year="2023" data-role="other">
-        <div class="byline">ICLR · Notable top 25% 2023<span>Fifth author</span></div>
+      <article data-year="2023" data-role="coauthor">
+        <div class="byline">ICLR 2023 · Top 25%<span data-zh="合著 · 第 5 作者">Co-author · 5th</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2305.04749">Toeplitz Neural Network for Sequence Modeling <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Zhen Qin, Xiaodong Han, Weixuan Sun, Bowen He, <strong>Dong Li</strong>, Dongxu Li, Yuchao Dai, Lingpeng Kong, Yiran Zhong</p><a class="extra" href="https://openreview.net/forum?id=IxmWsm4xrua">OpenReview ↗</a><a class="extra" href="https://github.com/OpenNLPLab/Tnn">Code ↗</a>
+          <h4><a href="https://arxiv.org/abs/2305.04749"><span data-zh="用于序列建模的托普利兹神经网络">Toeplitz Neural Network for Sequence Modeling</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>Zhen Qin, Xiaodong Han, Weixuan Sun, Bowen He, <strong>Dong Li</strong>, Dongxu Li, Yuchao Dai, Lingpeng Kong, Yiran Zhong</p><a class="extra" href="https://openreview.net/forum?id=IxmWsm4xrua">OpenReview ↗</a><a class="extra" href="https://github.com/OpenNLPLab/Tnn" data-zh="代码 ↗">Code ↗</a>
         </div>
       </article>
     </section>
     <section class="group" data-topic="multimodal">
-      <h3>Multimodal learning</h3>
+      <h3 data-zh="多模态学习">Multimodal learning</h3>
       <article data-year="2023" data-role="equal">
-        <div class="byline">CVPR 2023<span>Equal contribution</span></div>
+        <div class="byline">CVPR 2023<a class="credit" href="https://openaccess.thecvf.com/content/CVPR2023/papers/Shen_Fine-Grained_Audible_Video_Description_CVPR_2023_paper.pdf" data-zh="共同一作 *">Co-first author *</a></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2303.15616">Fine-grained Audible Video Description <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Xuyang Shen, <strong>Dong Li</strong>, Jinxing Zhou, Zhen Qin, Bowen He, Xiaodong Han, Aixuan Li, Yuchao Dai, Lingpeng Kong, Meng Wang, Yu Qiao, Yiran Zhong</p><a class="extra" href="https://github.com/OpenNLPLab/FAVDBench">Project ↗</a><a class="extra" href="https://youtu.be/iWJvTB-bTWk">Video ↗</a>
+          <h4><a href="https://arxiv.org/abs/2303.15616"><span data-zh="细粒度有声视频描述">Fine-grained Audible Video Description</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>Xuyang Shen*, <strong>Dong Li</strong>*, Jinxing Zhou*, Zhen Qin, Bowen He, Xiaodong Han, Aixuan Li, Yuchao Dai, Lingpeng Kong, Meng Wang, Yu Qiao, Yiran Zhong</p><a class="extra" href="https://github.com/OpenNLPLab/FAVDBench" data-zh="项目 ↗">Project ↗</a><a class="extra" href="https://youtu.be/iWJvTB-bTWk" data-zh="视频 ↗">Video ↗</a>
         </div>
       </article>
-      <article data-year="2023" data-role="second">
-        <div class="byline">CLASP 2023<span>Second author</span></div>
+      <article data-year="2023" data-role="coauthor">
+        <div class="byline">CLASP 2023<span data-zh="合著 · 第 2 作者">Co-author · 2nd</span></div>
         <div>
-          <h4><a href="https://aclanthology.org/2023.clasp-1.19/">MAP: Low-data Regime Multimodal Learning with Adapter-based Pre-training and Prompting <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://aclanthology.org/2023.clasp-1.19/"><span data-zh="MAP：基于适配器预训练和提示的低数据量多模态学习">MAP: Low-data Regime Multimodal Learning with Adapter-based Pre-training and Prompting</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Wenyan Li, <strong>Dong Li</strong>, Wanjing Li, Yuanjie Wang, Hai Jie, Yiran Zhong</p>
         </div>
       </article>
-      <article data-year="2025" data-role="other">
-        <div class="byline">IEEE TIP 2025<span>Fifth author</span></div>
+      <article data-year="2025" data-role="coauthor">
+        <div class="byline">IEEE TIP 2025<span data-zh="合著 · 第 5 作者">Co-author · 5th</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2307.16579">Contrastive Conditional Latent Diffusion for Audio-Visual Segmentation <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://arxiv.org/abs/2307.16579"><span data-zh="用于视听分割的对比式条件潜空间扩散">Contrastive Conditional Latent Diffusion for Audio-Visual Segmentation</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Yuxin Mao, Jing Zhang, Mochu Xiang, Yunqiu Lv, <strong>Dong Li</strong>, Yiran Zhong, Yuchao Dai</p>
         </div>
       </article>
-      <article data-year="2022" data-role="other">
-        <div class="byline">arXiv 2022<span>Sixth author</span></div>
+      <article data-year="2022" data-role="coauthor">
+        <div class="byline">arXiv 2022<span data-zh="合著 · 第 6 作者">Co-author · 6th</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2210.08164">Linear Video Transformer with Feature Fixation <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://arxiv.org/abs/2210.08164"><span data-zh="基于特征固定的线性视频 Transformer">Linear Video Transformer with Feature Fixation</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Kaiyue Lu, Zexiang Liu, Jianyuan Wang, Weixuan Sun, Zhen Qin, <strong>Dong Li</strong>, Xuyang Shen, Hui Deng, Xiaodong Han, Yuchao Dai, Yiran Zhong</p>
         </div>
       </article>
     </section>
     <section class="group" data-topic="systems">
-      <h3>Distributed training</h3>
-      <article data-year="2024" data-role="third">
-        <div class="byline">arXiv 2024<span>Third author</span></div>
+      <h3 data-zh="分布式训练">Distributed training</h3>
+      <article data-year="2024" data-role="coauthor">
+        <div class="byline">arXiv 2024<span data-zh="合著 · 第 3 作者">Co-author · 3rd</span></div>
         <div>
-          <h4><a href="https://arxiv.org/abs/2404.02882">Linear Attention Sequence Parallelism <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://arxiv.org/abs/2404.02882"><span data-zh="线性注意力的序列并行">Linear Attention Sequence Parallelism</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Weigao Sun, Zhen Qin, <strong>Dong Li</strong>, Xuyang Shen, Yu Qiao, Yiran Zhong</p>
         </div>
       </article>
-      <article data-year="2024" data-role="other">
-        <div class="byline">ICLR · Spotlight 2024<span>Fifth author</span></div>
+      <article data-year="2024" data-role="coauthor">
+        <div class="byline">ICLR · Spotlight 2024<span data-zh="合著 · 第 5 作者">Co-author · 5th</span></div>
         <div>
-          <h4><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html">CO2: Efficient Distributed Training with Full Communication-Computation Overlap <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/a98846e9d9cc01cfb87eb694d946ce6b-Abstract-Conference.html"><span data-zh="CO2：实现通信与计算完全重叠的高效分布式训练">CO2: Efficient Distributed Training with Full Communication-Computation Overlap</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Weigao Sun, Zhen Qin, Weixuan Sun, Shidi Li, <strong>Dong Li</strong>, Xuyang Shen, Yu Qiao, Yiran Zhong</p>
         </div>
       </article>
     </section>
     <section class="group" data-topic="security">
-      <h3>Model security</h3>
-      <article data-year="2025" data-role="second">
-        <div class="byline">Springer 2025<span>Second author</span></div>
+      <h3 data-zh="模型安全">Model security</h3>
+      <article data-year="2023" data-role="coauthor">
+        <div class="byline">arXiv 2023<span data-zh="合著 · 第 2 作者">Co-author · 2nd</span></div>
         <div>
-          <h4><a href="https://doi.org/10.1007/978-3-031-83157-7_18">Steganographic Capacity of Transformer Models <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Lei Zhang, <strong>Dong Li</strong>, Olha Jurečková, Mark Stamp</p>
-        </div>
-      </article>
-      <article data-year="2023" data-role="second">
-        <div class="byline">arXiv 2023<span>Second author</span></div>
-        <div>
-          <h4><a href="https://arxiv.org/abs/2306.17189">Steganographic Capacity of Deep Learning Models <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <h4><a href="https://arxiv.org/abs/2306.17189"><span data-zh="深度学习模型的隐写容量">Steganographic Capacity of Deep Learning Models</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
           <p>Lei Zhang, <strong>Dong Li</strong>, Olha Jurečková, Mark Stamp</p>
         </div>
       </article>
@@ -280,7 +281,7 @@
   </details>
 </main>
 <footer class="wrap">
-  <p>Dong Li · <a href="https://www.minimax.io/">MiniMax</a> · Previously at <a href="https://www.shlab.org.cn/">Shanghai AI Lab</a></p>
+  <p>Dong Li · <a href="https://www.minimax.io/">MiniMax</a> · <span data-zh="曾任职于">Previously at</span> <a href="https://www.shlab.org.cn/" data-zh="上海人工智能实验室">Shanghai AI Lab</a></p>
   <a href="mailto:liddalidd@gmail.com">liddalidd@gmail.com</a>
 </footer>
 </body>
