@@ -61,7 +61,8 @@ def build(source, dest):
     dest.mkdir()
     copytree(ROOT / 'images', dest / 'images', ignore=ignore_patterns('.DS_Store'))
     copy2(ROOT / 'stylesheet.css', dest)
-    home, catalog = [], []
+    copy2(ROOT / 'index.html', dest)
+    catalog = []
     for course in courses:
         if course.is_symlink() or any(p.is_symlink() for p in course.rglob('*')):
             raise ValueError(f'Symlink in {course}')
@@ -77,7 +78,6 @@ def build(source, dest):
         parser.feed((output / 'index.html').read_text())
         title = escape(' '.join(parser.title.split()) or course.name)
         url = quote(course.name) + '/'
-        home.append(f'<p><a href="courses/{url}"><strong>{title}</strong></a></p>')
         if course.name == 'CME296-Diffusion':
             template = (ROOT / 'courses/index.html').read_text()
             details = template.split('<!-- courses:start -->')[1].split('<!-- courses:end -->')[0]
@@ -91,7 +91,6 @@ def build(source, dest):
             marker = """$('aside').innerHTML='"""
             if marker in js and '← 课程目录' not in js:
                 app.write_text(js.replace(marker, marker + '<a href="../">← 课程目录</a>', 1))
-    render(dest, 'index.html', home)
     render(dest, 'courses/index.html', catalog)
 
 
