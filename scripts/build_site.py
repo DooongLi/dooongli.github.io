@@ -69,6 +69,9 @@ def build(source, dest):
         excluded = ['.*']
         if course.name == 'CME296-Diffusion':
             excluded.extend(['scripts', 'notes.txt', 'appendix.txt', 'walkthroughs.txt'])
+        elif course.name == 'CS25-Transformers':
+            # The reader is compiled at the course root. assets/index.html is a template.
+            excluded.extend(['assets', 'scripts', 'source', 'original'])
         copytree(course, output, ignore=ignore_patterns(*excluded))
         parser = Title()
         parser.feed((output / 'index.html').read_text())
