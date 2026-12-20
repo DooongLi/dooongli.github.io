@@ -64,6 +64,7 @@ def build(source, dest):
     copytree(ROOT / 'images', dest / 'images', ignore=ignore_patterns('.DS_Store'))
     copy2(ROOT / 'stylesheet.css', dest)
     copy2(ROOT / 'index.html', dest)
+    copy2(ROOT / 'home.js', dest)
     catalog = []
     for course in courses:
         if course.is_symlink() or any(p.is_symlink() for p in course.rglob('*')):
